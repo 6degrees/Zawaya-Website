@@ -21,7 +21,7 @@ const alexandria = Alexandria({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://www.zawaya.com"),
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://6degrees.github.io/Zawaya-Website"),
   title: {
     default: `${site.name} | ${site.tagline}`,
     template: `%s | ${site.name}`,

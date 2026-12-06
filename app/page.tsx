@@ -18,6 +18,7 @@ import CtaBand from "@/components/CtaBand";
 import { ServiceCard, InsightCard } from "@/components/cards";
 import Visual from "@/components/Visual";
 import { ButtonLink, Container, OverlapDots, Section, SectionHeading } from "@/components/ui";
+import { asset } from "@/lib/asset";
 import { consultationHref, site } from "@/lib/site";
 import { consultingServices } from "@/lib/services";
 import { articles } from "@/lib/insights";
@@ -85,7 +86,7 @@ export default function HomePage() {
       {/* Hero */}
       <section className="relative isolate overflow-hidden bg-navy-950 text-white">
         <Image
-          src="/brand/hero-bg.jpg"
+          src={asset("/brand/hero-bg.jpg")}
           alt=""
           fill
           priority

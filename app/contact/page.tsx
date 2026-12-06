@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Mail, MapPin, Phone } from "lucide-react";
-import ContactForm from "@/components/ContactForm";
+import ContactFormGate from "@/components/ContactFormGate";
 import PageHero from "@/components/PageHero";
 import Visual from "@/components/Visual";
 import { Section } from "@/components/ui";
@@ -17,10 +17,7 @@ const nextSteps = [
   { title: "A clear recommendation", text: "We suggest the most useful next step, with no obligation to proceed." },
 ];
 
-export default async function ContactPage({ searchParams }: PageProps<"/contact">) {
-  const { request } = await searchParams;
-  const defaultRequest = request === "consultation" ? "consultation" : "enquiry";
-
+export default function ContactPage() {
   return (
     <>
       <PageHero
@@ -92,7 +89,7 @@ export default async function ContactPage({ searchParams }: PageProps<"/contact"
 
           {/* Enquiry form */}
           <div id="enquiry" className="scroll-mt-28 lg:col-span-7">
-            <ContactForm key={defaultRequest} defaultRequest={defaultRequest} />
+            <ContactFormGate />
           </div>
         </div>
       </Section>

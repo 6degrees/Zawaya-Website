@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { asset } from "@/lib/asset";
 import { site } from "@/lib/site";
 
 type LogoVariant = "white" | "color" | "navy";
@@ -23,7 +24,7 @@ export default function Logo({
   return (
     <Link href="/" className={`inline-block shrink-0 ${className}`} aria-label={`${site.name} home`}>
       <Image
-        src={logo.src}
+        src={asset(logo.src)}
         alt={site.name}
         width={logo.width}
         height={logo.height}

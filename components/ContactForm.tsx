@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import Link from "next/link";
 import { CheckCircle2 } from "lucide-react";
 import { services } from "@/lib/services";
 
@@ -180,9 +181,9 @@ export default function ContactForm({ defaultRequest = "enquiry" }: { defaultReq
       <div className="mt-8 flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
         <p className="max-w-md text-xs leading-relaxed text-muted">
           Your information is handled confidentially and used only to respond to your request. See our{" "}
-          <a href="/privacy-policy" className="font-semibold text-ink underline underline-offset-2">
+          <Link href="/privacy-policy" className="font-semibold text-ink underline underline-offset-2">
             Privacy Policy
-          </a>
+          </Link>
           .
         </p>
         <button

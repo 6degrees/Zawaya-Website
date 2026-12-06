@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { CircleArrow } from "@/components/ui";
+import { asset } from "@/lib/asset";
 import type { Service } from "@/lib/services";
 import { formatDate, type Article } from "@/lib/insights";
 
@@ -18,7 +19,7 @@ export function ServiceCard({ service, dark = false }: { service: Service; dark?
         {service.image ? (
           <>
             <Image
-              src={service.image}
+              src={asset(service.image)}
               alt=""
               fill
               className="absolute inset-0 -z-20 object-cover transition-transform duration-500 group-hover:scale-105"
@@ -56,7 +57,7 @@ export function ServiceCard({ service, dark = false }: { service: Service; dark?
       {service.image && (
         <div className="relative aspect-[16/10] w-full overflow-hidden">
           <Image
-            src={service.image}
+            src={asset(service.image)}
             alt=""
             fill
             className="object-cover transition-transform duration-500 group-hover:scale-105"

@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { ArrowUpRight, type LucideIcon } from "lucide-react";
+import { asset } from "@/lib/asset";
 
 // Brand panel: photography when `src` is set, otherwise the gradient placeholder.
 // `caption` and `arrow` add the labelled tile treatment used on the home page.
@@ -34,7 +35,7 @@ export default function Visual({
     >
       {src ? (
         <>
-          <Image src={src} alt={alt} fill className="object-cover" sizes="(max-width: 768px) 100vw, 33vw" />
+          <Image src={asset(src)} alt={alt} fill className="object-cover" sizes="(max-width: 768px) 100vw, 33vw" />
           <div className="absolute inset-0 bg-linear-to-t from-navy-950/80 via-navy-950/15 to-transparent" />
         </>
       ) : (
