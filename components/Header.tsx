@@ -6,6 +6,7 @@ import { useState } from "react";
 import { ArrowRight, ChevronDown, Menu, X } from "lucide-react";
 import Logo from "@/components/Logo";
 import Visual from "@/components/Visual";
+import { BrandChevron } from "@/components/ui";
 import { consultationHref, mainNav } from "@/lib/site";
 import { consultingServices } from "@/lib/services";
 
@@ -90,9 +91,10 @@ export default function Header() {
 
             <Link
               href={consultationHref}
-              className="hidden rounded-full bg-brand px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-navy-900 xl:inline-flex"
+              className="hidden items-center gap-2 rounded-full bg-brand px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-navy-900 xl:inline-flex"
             >
               Talk to Us
+              <BrandChevron tone="white" className="h-3.5 w-3.5" />
             </Link>
 
             <button
@@ -213,9 +215,10 @@ export default function Header() {
 
           <Link
             href={consultationHref}
-            className="mt-6 inline-flex items-center justify-center rounded-full bg-brand px-6 py-3.5 text-sm font-semibold text-white"
+            className="mt-6 inline-flex items-center justify-center gap-2 rounded-full bg-brand px-6 py-3.5 text-sm font-semibold text-white"
           >
             Talk to Us
+            <BrandChevron tone="white" className="h-3.5 w-3.5" />
           </Link>
         </nav>
       </div>

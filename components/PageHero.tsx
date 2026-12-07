@@ -1,8 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { ArrowUpRight } from "lucide-react";
-import { Container } from "@/components/ui";
+import { BrandChevron, Container } from "@/components/ui";
 import { asset } from "@/lib/asset";
 import { consultationHref } from "@/lib/site";
 
@@ -49,7 +48,7 @@ export default function PageHero({
               className="inline-flex items-center justify-center gap-2 rounded-full bg-brand px-7 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-navy-900"
             >
               {ctaLabel}
-              <ArrowUpRight className="size-4" aria-hidden />
+              <BrandChevron tone="white" className="h-3.5 w-3.5" />
             </Link>
           </div>
         </div>

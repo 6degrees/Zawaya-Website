@@ -3,6 +3,7 @@ import { Alexandria, Poppins } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import SplashIntro from "@/components/SplashIntro";
 import { site } from "@/lib/site";
 
 // Brand guide 4.1 — English: Poppins (Light, Regular, Medium)
@@ -44,6 +45,7 @@ export default function RootLayout({
       className={`${poppins.variable} ${alexandria.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col font-sans">
+        <SplashIntro />
         <a
           href="#main"
           className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-white focus:px-4 focus:py-2 focus:text-ink"

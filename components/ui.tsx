@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
 import type { ReactNode } from "react";
 
 export type ButtonVariant = "primary" | "outline" | "light";
@@ -28,10 +27,11 @@ export function ButtonLink({
   children: ReactNode;
   className?: string;
 }) {
+  const chevronTone = variant === "outline" ? "ink" : "white";
   return (
     <Link href={href} className={`${buttonClass(variant)} ${className}`}>
       {children}
-      {arrow && <ArrowUpRight className="size-4" aria-hidden />}
+      {arrow && <BrandChevron tone={chevronTone} className="h-3.5 w-3.5" />}
     </Link>
   );
 }
@@ -66,7 +66,7 @@ export function Section({
   );
 }
 
-// Circular arrow button used on tiles and hero actions (inspired by the reference design).
+// Circular chevron button used on tiles and hero actions.
 export function CircleArrow({
   tone = "light",
   className = "",
@@ -80,17 +80,29 @@ export function CircleArrow({
       aria-hidden
       className={`inline-flex size-12 shrink-0 items-center justify-center rounded-full transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 ${styles} ${className}`}
     >
-      <ArrowUpRight className="size-5" />
+      <BrandChevron tone={tone === "light" ? "ink" : "white"} className="h-4 w-4" />
     </span>
   );
 }
 
-// Two overlapping blue discs, used as a signature accent inside headings.
+/** Brand accent chevron — gradient by default; white/ink for buttons. */
+export function BrandChevron({
+  className = "",
+  tone = "gradient",
+}: {
+  className?: string;
+  tone?: "gradient" | "white" | "ink";
+}) {
+  const toneClass =
+    tone === "white" ? "brand-chevron-white" : tone === "ink" ? "brand-chevron-ink" : "";
+  return <span aria-hidden className={`brand-chevron ${toneClass} ${className}`} />;
+}
+
+// Kept name for existing heading usage; renders the brand chevron.
 export function OverlapDots({ className = "" }: { className?: string }) {
   return (
-    <span aria-hidden className={`mx-[0.15em] inline-flex items-center align-middle ${className}`}>
-      <span className="size-[0.7em] rounded-full bg-brand-gradient" />
-      <span className="-ml-[0.3em] size-[0.7em] rounded-full bg-brand" />
+    <span className={`mx-[0.12em] inline-flex items-center align-middle ${className}`}>
+      <BrandChevron className="h-[0.78em] w-[0.78em]" />
     </span>
   );
 }
@@ -98,7 +110,10 @@ export function OverlapDots({ className = "" }: { className?: string }) {
 export function Eyebrow({ children, tone = "light" }: { children: ReactNode; tone?: "light" | "dark" }) {
   const color = tone === "light" ? "text-brand-300" : "text-brand";
   return (
-    <p className={`mb-4 text-xs font-semibold uppercase tracking-[0.2em] ${color}`}>{children}</p>
+    <p className={`mb-4 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] ${color}`}>
+      <BrandChevron className="h-[0.85em] w-[0.85em]" />
+      {children}
+    </p>
   );
 }
 
