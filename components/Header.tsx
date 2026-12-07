@@ -81,23 +81,18 @@ export default function Header() {
           </nav>
 
           <div className="flex items-center gap-3">
-            {/* Language switch: Arabic version is planned but not yet built */}
-            <div className="hidden items-center gap-1 rounded-full border border-white/15 p-1 text-xs font-semibold sm:flex" aria-label="Language">
-              <span className="rounded-full bg-white px-3 py-1 text-navy-900">EN</span>
-              <span
-                className="cursor-not-allowed rounded-full px-3 py-1 text-white/40"
-                title="Arabic coming soon"
-                aria-disabled="true"
-              >
-                AR
-              </span>
-            </div>
+            <Link
+              href="/contact"
+              className="hidden text-xs font-semibold uppercase tracking-[0.14em] text-white/70 transition-colors hover:text-white sm:inline-flex"
+            >
+              Contact
+            </Link>
 
             <Link
               href={consultationHref}
-              className="hidden rounded-full bg-brand px-5 py-2.5 text-sm font-semibold transition-colors hover:bg-navy-900 xl:inline-flex"
+              className="hidden rounded-full bg-brand px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-navy-900 xl:inline-flex"
             >
-              Book an Initial Consultation
+              Talk to Us
             </Link>
 
             <button
@@ -218,9 +213,9 @@ export default function Header() {
 
           <Link
             href={consultationHref}
-            className="mt-6 inline-flex items-center justify-center rounded-full bg-brand px-6 py-3.5 text-sm font-semibold"
+            className="mt-6 inline-flex items-center justify-center rounded-full bg-brand px-6 py-3.5 text-sm font-semibold text-white"
           >
-            Book an Initial Consultation
+            Talk to Us
           </Link>
         </nav>
       </div>

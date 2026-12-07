@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { BookOpen, ChevronRight } from "lucide-react";
@@ -6,6 +7,7 @@ import CtaBand from "@/components/CtaBand";
 import { InsightCard } from "@/components/cards";
 import Visual from "@/components/Visual";
 import { Container, Section, SectionHeading } from "@/components/ui";
+import { asset } from "@/lib/asset";
 import { articles, formatDate, getArticle } from "@/lib/insights";
 
 export function generateStaticParams() {
@@ -29,8 +31,15 @@ export default async function ArticlePage({ params }: PageProps<"/insights/[slug
   return (
     <>
       {/* Article header */}
-      <section className="relative isolate overflow-hidden bg-navy-950 pb-16 pt-14 text-white lg:pt-20">
-        <div className="absolute inset-0 bg-grid opacity-60 [mask-image:radial-gradient(ellipse_at_top,black,transparent_70%)]" />
+      <section className="relative isolate flex min-h-[60vh] items-end overflow-hidden bg-navy-950 pb-14 pt-28 text-white sm:min-h-[62vh] lg:min-h-[65vh] lg:pb-16 lg:pt-32">
+        <Image
+          src={asset("/brand/hero-section.jpg")}
+          alt=""
+          fill
+          priority
+          className="absolute inset-0 -z-10 object-cover object-center"
+          sizes="100vw"
+        />
         <Container>
           <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 text-sm text-white/55">
             <Link href="/insights" className="hover:text-white">Insights</Link>

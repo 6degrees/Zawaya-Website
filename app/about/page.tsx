@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import {
   Award,
   Eye,
-  Gem,
   Heart,
   Layers,
   Scale,
@@ -13,9 +12,7 @@ import {
 } from "lucide-react";
 import CtaBand from "@/components/CtaBand";
 import PageHero from "@/components/PageHero";
-import Visual from "@/components/Visual";
-import { ButtonLink, Section, SectionHeading } from "@/components/ui";
-import { consultationHref } from "@/lib/site";
+import { Section, SectionHeading } from "@/components/ui";
 
 export const metadata: Metadata = {
   title: "About Us",
@@ -49,11 +46,8 @@ export default function AboutPage() {
   return (
     <>
       <PageHero
-        eyebrow="About Zawaya"
         title="Honouring the past. Building what comes next."
         description="Zawaya is a specialized management consultancy for Saudi family businesses and growing companies. We help leaders turn heritage into institutions that can thrive across generations."
-        actions={<ButtonLink href={consultationHref} arrow>Book an Initial Consultation</ButtonLink>}
-        aside={<Visual icon={Gem} label="About Zawaya" className="aspect-[4/5] w-full" size="lg" />}
       />
 
       {/* Introduction */}

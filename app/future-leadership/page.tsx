@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
-import { BookOpen, Compass, GraduationCap, Handshake, Heart, Route, Sprout, Users, type LucideIcon } from "lucide-react";
+import { BookOpen, Compass, GraduationCap, Handshake, Heart, Route, Users, type LucideIcon } from "lucide-react";
 import CtaBand from "@/components/CtaBand";
 import PageHero from "@/components/PageHero";
 import Visual from "@/components/Visual";
 import { ButtonLink, Section, SectionHeading } from "@/components/ui";
-import { consultationHref } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Future Leadership Program",
@@ -82,16 +81,8 @@ export default function FutureLeadershipPage() {
   return (
     <>
       <PageHero
-        eyebrow="Future Leadership Program"
         title="Prepare the next generation to lead with purpose."
         description="A structured programme that builds the judgement, governance skills and confidence future leaders need, while honouring the values that carry the family's story forward."
-        actions={
-          <>
-            <ButtonLink href={consultationHref} arrow>Book an Initial Consultation</ButtonLink>
-            <ButtonLink href="#stages" variant="light">See the four stages</ButtonLink>
-          </>
-        }
-        aside={<Visual icon={Sprout} label="Future Leadership Program" className="aspect-[4/3] w-full" size="lg" />}
       />
 
       {/* Why it matters */}

@@ -20,28 +20,17 @@ export default function InsightsPage() {
   return (
     <>
       <PageHero
-        eyebrow="Insights"
         title="Ideas for family businesses built to last."
         description="Practical thinking on governance, strategy, leadership and operations, written for owners, boards and the leaders who will carry the business forward."
-        actions={
-          <nav aria-label="On this page" className="flex flex-wrap gap-2">
-            {[
-              { label: "Articles", href: "#articles" },
-              { label: "Reports", href: "#reports" },
-            ].map((link) => (
-              <a key={link.href} href={link.href} className="rounded-full border border-white/15 px-5 py-2 text-sm font-semibold text-white/80 transition-colors hover:border-white hover:text-white">
-                {link.label}
-              </a>
-            ))}
-          </nav>
-        }
+        ctaHref="#articles"
+        ctaLabel="Browse articles"
       />
 
       {/* Featured article */}
       <Section tone="white">
         <Link
           href={`/insights/${featured.slug}`}
-          className="group grid overflow-hidden rounded-[2rem] border border-ink/10 bg-white shadow-sm transition-shadow hover:shadow-xl hover:shadow-brand/10 lg:grid-cols-12"
+          className="group grid overflow-hidden rounded-[2rem] border border-ink/10 bg-white shadow-sm lg:grid-cols-12"
         >
           <Visual icon={Download} label={featured.title} rounded="rounded-none" className="min-h-72 lg:col-span-5" size="lg" />
           <div className="flex flex-col justify-center p-8 sm:p-12 lg:col-span-7">

@@ -10,6 +10,7 @@ import {
   Scale,
   ShieldCheck,
   Sparkles,
+  Star,
   Telescope,
   Users,
   type LucideIcon,
@@ -84,54 +85,66 @@ export default function HomePage() {
   return (
     <>
       {/* Hero */}
-      <section className="relative isolate overflow-hidden bg-navy-950 text-white">
+      <section className="relative isolate min-h-svh overflow-hidden text-white">
         <Image
-          src={asset("/brand/hero-bg.jpg")}
+          src={asset("/brand/hero-glow.jpg")}
           alt=""
           fill
           priority
-          className="absolute inset-0 -z-10 object-cover"
+          className="absolute inset-0 -z-10 object-cover object-center"
           sizes="100vw"
         />
-        <div className="absolute inset-0 -z-10 bg-navy-950/35" />
 
-        <Container className="flex min-h-svh flex-col justify-center gap-8 pb-14 pt-28 lg:gap-10 lg:pb-16 lg:pt-32">
-          <h1 className="text-balance text-left text-6xl font-semibold uppercase leading-[0.88] tracking-tight sm:text-8xl lg:text-[8.5rem]">
-            From emotion
-            <br className="hidden sm:block" /> to institution
-            <span className="text-brand-300">.</span>
-          </h1>
+        <Container className="flex min-h-svh flex-col justify-center pb-16 pt-28 lg:pb-24 lg:pt-32">
+          <div className="grid items-end gap-10 lg:grid-cols-12 lg:gap-16">
+            <div className="lg:col-span-7">
+              <p className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-xs font-medium text-white/80 backdrop-blur-sm">
+                <span className="size-1.5 rounded-full bg-brand" aria-hidden />
+                Family business consultancy
+              </p>
 
-          <p className="max-w-3xl text-lg leading-relaxed text-white/70 sm:text-xl">
-            Zawaya helps family businesses transition into professionally governed institutions, while preserving the
-            values and legacy that made them strong.
-          </p>
+              <h1 className="mt-8 text-balance text-5xl font-semibold leading-[1.05] tracking-tight sm:text-6xl lg:text-7xl xl:text-[5.25rem]">
+                From emotion
+                <br />
+                to institution
+              </h1>
+            </div>
 
-          <div className="grid max-w-3xl gap-4 sm:grid-cols-2">
-            <Link
-              href="/services/family-business-governance"
-              className="group flex min-h-40 flex-col justify-between rounded-3xl bg-white p-6 text-ink shadow-2xl shadow-navy-950/40 transition-transform duration-300 hover:-translate-y-1"
-            >
-              <div className="flex items-center justify-between">
-                <Landmark className="size-7 text-brand" strokeWidth={1.5} aria-hidden />
-                <ArrowUpRight className="size-5 text-ink/40 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden />
+            <div className="lg:col-span-5 lg:pb-2">
+              <p className="max-w-md text-base leading-relaxed text-white/70 sm:text-lg">
+                Helping family businesses transition into professionally governed institutions while preserving the
+                values and legacy that made them strong.
+              </p>
+
+              <div className="mt-8 flex flex-wrap items-center gap-5">
+                <Link
+                  href={consultationHref}
+                  className="inline-flex items-center justify-center rounded-full bg-white px-7 py-3.5 text-sm font-semibold text-navy-900 transition-colors hover:bg-brand hover:text-white"
+                >
+                  Free Consultation
+                </Link>
+
+                <div className="flex items-center gap-3">
+                  <div className="flex -space-x-3" aria-hidden>
+                    {["/brand/avatars/a1.jpg", "/brand/avatars/a2.jpg", "/brand/avatars/a3.jpg"].map((src) => (
+                      <Image
+                        key={src}
+                        src={asset(src)}
+                        alt=""
+                        width={40}
+                        height={40}
+                        className="size-10 rounded-full border-2 border-navy-950 object-cover"
+                      />
+                    ))}
+                  </div>
+                  <p className="inline-flex items-center gap-1.5 text-sm text-white/85">
+                    <Star className="size-4 fill-amber-400 text-amber-400" aria-hidden />
+                    <span className="font-semibold">4.8</span>
+                    <span className="text-white/65">Trust Score</span>
+                  </p>
+                </div>
               </div>
-              <div className="mt-8">
-                <p className="text-xs font-semibold uppercase tracking-[0.15em] text-muted">Flagship service</p>
-                <p className="mt-2 text-xl font-semibold uppercase leading-tight tracking-tight">Family Business Governance</p>
-              </div>
-            </Link>
-
-            <Link
-              href={consultationHref}
-              className="group flex min-h-40 flex-col justify-between rounded-3xl bg-brand p-6 text-white shadow-2xl shadow-navy-950/40 transition-all duration-300 hover:-translate-y-1 hover:bg-navy-900"
-            >
-              <div className="flex items-center justify-between">
-                <p className="text-xs font-semibold uppercase tracking-[0.15em] text-white/75">Confidential</p>
-                <ArrowUpRight className="size-5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden />
-              </div>
-              <p className="mt-8 text-xl font-semibold uppercase leading-tight tracking-tight">Book an Initial Consultation</p>
-            </Link>
+            </div>
           </div>
         </Container>
       </section>

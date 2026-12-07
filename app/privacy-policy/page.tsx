@@ -65,9 +65,10 @@ export default function PrivacyPolicyPage() {
   return (
     <>
       <PageHero
-        eyebrow="Legal"
         title="Privacy Policy"
         description="Your privacy and confidentiality matter to us. This policy explains what we collect and how we use it."
+        ctaHref="/contact"
+        ctaLabel="Contact us"
       />
       <section className="bg-white py-20 lg:py-24">
         <Container>

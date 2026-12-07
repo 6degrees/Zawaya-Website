@@ -14,7 +14,7 @@ export function ServiceCard({ service, dark = false }: { service: Service; dark?
     return (
       <Link
         href={`/services/${service.slug}`}
-        className="group relative isolate flex min-h-[24rem] flex-col justify-between overflow-hidden rounded-3xl border border-white/10 p-8 text-white transition-all duration-300 hover:-translate-y-1 hover:border-white/30"
+        className="group relative isolate flex min-h-[24rem] flex-col justify-between overflow-hidden rounded-3xl border border-white/10 p-8 text-white transition-colors duration-300 hover:border-white/30"
       >
         {service.image ? (
           <>
@@ -52,7 +52,7 @@ export function ServiceCard({ service, dark = false }: { service: Service; dark?
   return (
     <Link
       href={`/services/${service.slug}`}
-      className="group flex h-full flex-col overflow-hidden rounded-3xl border border-ink/5 bg-white text-ink shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-brand/30 hover:shadow-xl hover:shadow-brand/10"
+      className="group flex h-full flex-col overflow-hidden rounded-3xl border border-ink/5 bg-white text-ink shadow-sm transition-colors duration-300 hover:border-brand/30"
     >
       {service.image && (
         <div className="relative aspect-[16/10] w-full overflow-hidden">
@@ -86,7 +86,7 @@ export function InsightCard({ article }: { article: Article }) {
   return (
     <Link
       href={`/insights/${article.slug}`}
-      className="group flex h-full flex-col overflow-hidden rounded-3xl border border-ink/5 bg-white transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-brand/10"
+      className="group flex h-full flex-col overflow-hidden rounded-3xl border border-ink/5 bg-white"
     >
       <div className="flex flex-1 flex-col p-8">
         <div className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.15em] text-brand">

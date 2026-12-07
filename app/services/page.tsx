@@ -1,13 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, Check, Layers, Plus } from "lucide-react";
+import { ArrowRight, Check, Plus } from "lucide-react";
 import CtaBand from "@/components/CtaBand";
 import PageHero from "@/components/PageHero";
 import { ServiceCard } from "@/components/cards";
 import Visual from "@/components/Visual";
 import { ButtonLink, Section, SectionHeading } from "@/components/ui";
 import { consultingServices, servicesBySlug } from "@/lib/services";
-import { consultationHref } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Services",
@@ -49,16 +48,8 @@ export default function ServicesPage() {
   return (
     <>
       <PageHero
-        eyebrow="Our services"
         title="Six disciplines. One path to institutional strength."
         description="Every service is designed around the realities of family enterprise and growing Saudi businesses. Use one, or combine several into a single programme."
-        actions={
-          <>
-            <ButtonLink href={consultationHref} arrow>Book an Initial Consultation</ButtonLink>
-            <ButtonLink href="#overview" variant="light">View services</ButtonLink>
-          </>
-        }
-        aside={<Visual icon={Layers} label="Zawaya services" className="aspect-[4/3] w-full" />}
       />
 
       {/* Overview */}

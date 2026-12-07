@@ -21,9 +21,10 @@ export default function ContactPage() {
   return (
     <>
       <PageHero
-        eyebrow="Contact"
         title="Let's start the conversation."
         description="Whether you have a specific challenge or are simply exploring what is possible, we would be glad to hear from you. Every conversation is confidential."
+        ctaHref="#enquiry"
+        ctaLabel="Send an enquiry"
       />
 
       <Section tone="white">

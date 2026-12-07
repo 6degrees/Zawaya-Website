@@ -1,9 +1,18 @@
+import Image from "next/image";
 import { ButtonLink, Container } from "@/components/ui";
+import { asset } from "@/lib/asset";
 
 export default function NotFound() {
   return (
-    <section className="relative isolate flex min-h-[70vh] items-center overflow-hidden bg-navy-950 px-0 pb-24 pt-32 text-white">
-      <div className="absolute inset-0 -z-10 bg-grid opacity-60 [mask-image:radial-gradient(ellipse_at_center,black,transparent_70%)]" />
+    <section className="relative isolate flex min-h-[60vh] items-end overflow-hidden bg-navy-950 pb-14 pt-28 text-white sm:min-h-[62vh] lg:min-h-[65vh] lg:pb-16 lg:pt-32">
+      <Image
+        src={asset("/brand/hero-section.jpg")}
+        alt=""
+        fill
+        priority
+        className="absolute inset-0 -z-10 object-cover object-center"
+        sizes="100vw"
+      />
       <Container>
         <p className="text-xs font-semibold uppercase tracking-[0.2em] text-brand-300">Error 404</p>
         <h1 className="mt-6 text-5xl font-semibold uppercase leading-[0.95] tracking-tight sm:text-7xl">

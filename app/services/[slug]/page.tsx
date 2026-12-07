@@ -5,9 +5,7 @@ import { Check, ChevronRight } from "lucide-react";
 import CtaBand from "@/components/CtaBand";
 import PageHero from "@/components/PageHero";
 import { ServiceCard } from "@/components/cards";
-import Visual from "@/components/Visual";
-import { ButtonLink, Section, SectionHeading } from "@/components/ui";
-import { consultationHref } from "@/lib/site";
+import { Section, SectionHeading } from "@/components/ui";
 import { services, servicesBySlug } from "@/lib/services";
 
 export function generateStaticParams() {
@@ -29,7 +27,6 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
   const related = service.related
     .map((relatedSlug) => servicesBySlug[relatedSlug])
     .filter(Boolean);
-  const Icon = service.icon;
 
   return (
     <>
@@ -41,16 +38,8 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
             <span className="text-white/80">{service.title}</span>
           </nav>
         }
-        eyebrow={service.eyebrow}
         title={service.title}
         description={service.intro}
-        actions={
-          <>
-            <ButtonLink href={consultationHref} arrow>Book an Initial Consultation</ButtonLink>
-            <ButtonLink href="/services" variant="light">All services</ButtonLink>
-          </>
-        }
-        aside={<Visual icon={Icon} label={service.title} className="aspect-[4/3] w-full" size="lg" />}
       />
 
       {/* Challenges */}
