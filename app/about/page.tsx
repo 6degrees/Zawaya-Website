@@ -1,15 +1,5 @@
 import type { Metadata } from "next";
-import {
-  Award,
-  Eye,
-  Heart,
-  Layers,
-  Scale,
-  Target,
-  Telescope,
-  Users,
-  type LucideIcon,
-} from "lucide-react";
+import { Award, Handshake, Heart, Lightbulb, ShieldCheck, Target, Telescope, Users } from "lucide-react";
 import CtaBand from "@/components/CtaBand";
 import PageHero from "@/components/PageHero";
 import { Section, SectionHeading } from "@/components/ui";
@@ -17,86 +7,113 @@ import { Section, SectionHeading } from "@/components/ui";
 export const metadata: Metadata = {
   title: "About Us",
   description:
-    "Zawaya is a Saudi management consultancy helping family businesses become professionally governed institutions while preserving their values and legacy.",
+    "Zawaya is a Saudi firm specializing in family business governance and preparing the next generation for leadership.",
 };
 
-const values: { icon: LucideIcon; title: string; text: string }[] = [
-  { icon: Heart, title: "Respect for heritage", text: "We honour the story, values and people that built the business." },
-  { icon: Scale, title: "Integrity and confidentiality", text: "Trust is earned through discretion, honesty and fairness." },
-  { icon: Layers, title: "Clarity over complexity", text: "We design frameworks that people can understand and use." },
-  { icon: Users, title: "Human-centered change", text: "Lasting change happens when the people involved own it." },
-  { icon: Award, title: "Excellence in delivery", text: "Rigorous analysis, disciplined execution and high standards." },
-  { icon: Eye, title: "Long-term thinking", text: "We measure success by what endures beyond our engagement." },
+const values = [
+  { icon: ShieldCheck, title: "Integrity", text: "We work with honesty, discretion and professional neutrality." },
+  { icon: Award, title: "Professionalism", text: "Rigorous work and high standards at every stage." },
+  { icon: Lightbulb, title: "Innovation", text: "Practical solutions shaped for each family's context." },
+  { icon: Handshake, title: "Client Partnership", text: "We work alongside the family through implementation." },
+  { icon: Heart, title: "Sustainability", text: "We measure success by what endures across generations." },
 ];
 
 const approach = [
-  { step: "01", title: "Listen", text: "We begin with conversations: with the family, owners, board and key leaders, to understand both the business and the people behind it." },
-  { step: "02", title: "Diagnose", text: "We assess governance, strategy, structure, people and operations, and identify the gaps that matter most." },
-  { step: "03", title: "Design", text: "We co-create the frameworks, roles, policies and roadmap, so the solution fits your context rather than a template." },
-  { step: "04", title: "Institutionalize", text: "We embed the change through training, clear ownership and regular review, so the institution sustains itself." },
+  { step: "01", title: "Initial assessment", text: "Individual interviews and personal assessments." },
+  { step: "02", title: "Program design", text: "Tailored to each family's needs." },
+  { step: "03", title: "Implementation", text: "Training sessions, workshops and one-to-one coaching." },
+  { step: "04", title: "Evaluation and follow-up", text: "Measuring progress and reporting to the family." },
 ];
 
-const leadership = [
-  { role: "Managing Partner", focus: "Family enterprise strategy and governance" },
-  { role: "Partner, Governance & Leadership", focus: "Board structures, succession and future leadership" },
-  { role: "Partner, Operations & Transformation", focus: "Operating model, people systems and digital change" },
+const why = [
+  { title: "Deep Specialization", text: "We focus on Saudi and Gulf family businesses — their governance and succession — not general consulting." },
+  { title: "Culture Before Structure", text: "We respect the family's values, hierarchy and privacy; imported templates don't work on their own." },
+  { title: "Confidentiality & Neutrality", text: "We maintain complete confidentiality with every family and provide neutral advice." },
+  { title: "Implementation Follow-through", text: "A constitution has no value unless the family truly lives it — so we stay with you after delivery until it becomes practice." },
+];
+
+const whoWeServe = [
+  "Family businesses: companies over 10 years old with traditional or semi-family management",
+  "Second- and third-generation family members",
+  "Individuals preparing to take on future leadership roles",
+  "Small and medium-sized and growing companies",
+  "Semi-government entities, universities, training centers and chambers of commerce",
 ];
 
 export default function AboutPage() {
   return (
     <>
       <PageHero
-        title="Honouring the past. Building what comes next."
-        description="Zawaya is a specialized management consultancy for Saudi family businesses and growing companies. We help leaders turn heritage into institutions that can thrive across generations."
+        title="Expertise from within the family… advice with an institutional eye"
+        description="Zawaya Management Consulting is a Saudi firm specializing in family business governance and preparing the next generation for leadership."
       />
 
-      {/* Introduction */}
       <Section tone="white">
+        <div className="grid gap-12 lg:grid-cols-12">
+          <div className="lg:col-span-5">
+            <SectionHeading eyebrow="Founder" title="From within the family" />
+          </div>
+          <blockquote className="lg:col-span-6 lg:col-start-7">
+            <p className="text-2xl font-semibold leading-snug tracking-tight">
+              “I grew up in a Saudi family business, and I saw how family ties can be its greatest source of strength —
+              and how they can turn into its greatest risk when ownership and management overlap without clear rules.”
+            </p>
+            <footer className="mt-6 text-sm font-semibold uppercase tracking-[0.12em] text-muted">
+              Dr. Basma Sulaiman Al-Zamil — Founder
+            </footer>
+          </blockquote>
+        </div>
+      </Section>
+
+      <Section tone="paper">
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <SectionHeading eyebrow="Introduction" title="Who we are" />
           </div>
           <div className="space-y-6 text-lg leading-relaxed text-muted lg:col-span-6 lg:col-start-7">
             <p>
-              Zawaya is built on a simple observation: the businesses that matter most to Saudi families are often the
-              ones that are hardest to professionalize. They are built on trust, personal relationships and deep
-              loyalty, qualities that cannot be replaced by an org chart alone.
+              Zawaya Management Consulting is a Saudi firm specializing in family business governance and preparing the
+              next generation for leadership. We help families build the structures and systems that move their
+              businesses to institutional management, in line with global best practice and the Kingdom&apos;s Vision 2030.
             </p>
             <p>
-              Our role is to help them add structure without losing soul. We bring governance, strategic discipline and
-              operational rigour, always shaped by the family&apos;s values and the realities of the Saudi market.
+              <strong className="text-ink">What we&apos;ve seen.</strong> Capable families losing value through unresolved
+              disputes, unclear roles, and leadership transitions that were never planned.
             </p>
             <p>
-              We work with family businesses, boards and executives, SMEs and growing companies, and with the
-              next-generation leaders who will carry them forward.
+              <strong className="text-ink">The difficult balance.</strong> The family wants to stay united and preserve
+              its values, while growth demands professional, institutional decisions.
+            </p>
+            <p>
+              <strong className="text-ink">Why Zawaya was founded.</strong> To move family businesses from management by
+              emotion to institutional governance — without losing their family spirit.
             </p>
           </div>
         </div>
       </Section>
 
-      {/* Vision & Mission */}
       <Section tone="navy">
         <div className="grid gap-6 lg:grid-cols-2">
           <div className="rounded-3xl border border-white/10 bg-navy-800/50 p-10 lg:p-14">
             <Telescope className="size-8 text-brand-300" strokeWidth={1.5} aria-hidden />
             <h2 className="mt-8 text-sm font-semibold uppercase tracking-[0.2em] text-brand-300">Vision</h2>
-            <p className="mt-5 text-2xl font-semibold uppercase leading-snug tracking-tight sm:text-3xl">
-              To be the trusted partner that helps Saudi family enterprises become enduring, professionally governed
-              institutions.
+            <p className="mt-5 text-2xl font-semibold leading-snug tracking-tight sm:text-3xl">
+              To work hand in hand with business families to build institutional family businesses that endure across
+              generations — united in their values, firmly grounded in their governance.
             </p>
           </div>
           <div className="rounded-3xl border border-white/10 bg-navy-800/50 p-10 lg:p-14">
             <Target className="size-8 text-brand-300" strokeWidth={1.5} aria-hidden />
             <h2 className="mt-8 text-sm font-semibold uppercase tracking-[0.2em] text-brand-300">Mission</h2>
-            <p className="mt-5 text-2xl font-semibold uppercase leading-snug tracking-tight sm:text-3xl">
-              To transform emotion-led businesses into institutions through governance, strategy, organization, people
-              and operations, designed around each family&apos;s values.
+            <p className="mt-5 text-2xl font-semibold leading-snug tracking-tight sm:text-3xl">
+              We guide family businesses in building practical governance that defines the relationship between family,
+              ownership and management, and we prepare the next generation for responsible leadership — through neutral
+              solutions that respect each family&apos;s privacy and become daily practice.
             </p>
           </div>
         </div>
       </Section>
 
-      {/* Values */}
       <Section tone="paper">
         <SectionHeading eyebrow="Core values" title="What guides our work" />
         <div className="mt-16 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
@@ -110,12 +127,26 @@ export default function AboutPage() {
         </div>
       </Section>
 
-      {/* Approach */}
-      <Section tone="white" id="approach">
+      <Section tone="white" id="why-zawaya">
+        <SectionHeading
+          eyebrow="Why Zawaya"
+          title="Specialists who understand our culture — and stay with you through implementation"
+        />
+        <div className="mt-16 grid gap-6 md:grid-cols-2">
+          {why.map((item) => (
+            <div key={item.title} className="rounded-3xl border border-ink/10 p-8">
+              <h3 className="text-xl font-semibold uppercase tracking-tight">{item.title}</h3>
+              <p className="mt-4 leading-relaxed text-muted">{item.text}</p>
+            </div>
+          ))}
+        </div>
+      </Section>
+
+      <Section tone="paper" id="approach">
         <SectionHeading
           eyebrow="Our approach"
-          title="Four stages from conversation to institution"
-          description="Every engagement follows the same disciplined path, adapted to your scope, pace and readiness."
+          title="From assessment to follow-up"
+          description="Every engagement follows a path adapted to the family."
         />
         <ol className="mt-16 grid gap-10 md:grid-cols-2 lg:grid-cols-4">
           {approach.map((a) => (
@@ -128,25 +159,16 @@ export default function AboutPage() {
         </ol>
       </Section>
 
-      {/* Leadership */}
-      <Section tone="paper" id="leadership">
-        <SectionHeading
-          eyebrow="Leadership"
-          title="The people behind Zawaya"
-          description="Experienced partners who combine family enterprise understanding with institutional discipline."
-        />
-        <div className="mt-16 grid gap-6 md:grid-cols-3">
-          {leadership.map((person) => (
-            <div key={person.role} className="flex flex-col rounded-3xl bg-white p-8 shadow-sm">
-              <div className="flex aspect-square w-full items-center justify-center rounded-2xl bg-navy-900 text-white/30">
-                <Users className="size-16" strokeWidth={1} aria-hidden />
-              </div>
-              <h3 className="mt-6 text-lg font-semibold uppercase tracking-tight">{person.role}</h3>
-              <p className="mt-2 text-muted">{person.focus}</p>
-              <p className="mt-6 text-xs font-semibold uppercase tracking-[0.15em] text-ink/40">Profile coming soon</p>
-            </div>
+      <Section tone="white">
+        <SectionHeading eyebrow="Who we serve" title="Families, next-generation leaders and growing organizations" />
+        <ul className="mt-12 grid gap-4 md:grid-cols-2">
+          {whoWeServe.map((item) => (
+            <li key={item} className="flex gap-3 rounded-2xl border border-ink/10 bg-paper/60 p-6 leading-relaxed">
+              <Users className="mt-0.5 size-5 shrink-0 text-brand" strokeWidth={1.5} aria-hidden />
+              {item}
+            </li>
           ))}
-        </div>
+        </ul>
       </Section>
 
       <CtaBand />

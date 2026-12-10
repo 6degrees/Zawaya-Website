@@ -3,8 +3,8 @@ import { BrandChevron, ButtonLink, Container } from "@/components/ui";
 import { consultationHref } from "@/lib/site";
 
 export default function CtaBand({
-  title = "Ready to build an institution that honours your legacy?",
-  description = "Start with a confidential initial consultation. We will listen first, then suggest the most useful next step for your family or organization.",
+  title = "Start with an initial consultation",
+  description = "Tell us about your family business. All enquiries are treated in strict confidence.",
 }: {
   title?: string;
   description?: string;
@@ -26,7 +26,7 @@ export default function CtaBand({
                 href={consultationHref}
                 className="inline-flex items-center justify-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold tracking-wide text-navy-900 transition-colors hover:bg-navy-900 hover:text-white"
               >
-                Book an Initial Consultation
+                Book a consultation
                 <BrandChevron tone="ink" className="h-3.5 w-3.5" />
               </Link>
               <ButtonLink href="/contact" variant="light">

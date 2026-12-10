@@ -12,7 +12,7 @@ const sections = [
   {
     title: "1. Who we are",
     body: [
-      `${site.legalName} ("Zawaya", "we", "us") operates this website. You can contact us at ${site.email}.`,
+      `${site.legalName} ("Zawaya", "we", "us") operates this website. You can contact us at ${site.email}. Location: ${site.location}. Unified National Number: ${site.unifiedNationalNumber}.`,
     ],
   },
   {

@@ -1,16 +1,18 @@
 // Central site settings and navigation.
-// Contact details and social links are placeholders: replace before launch.
+// Contact details and social links are placeholders until Zawaya provides them.
 
 export const site = {
-  name: "Zawaya",
-  legalName: "Zawaya Management Consulting",
-  tagline: "From Emotion to Institution.",
+  name: "Zawaya Advisory",
+  legalName: "Zawaya Governance Company",
+  tagline: "From Emotion to Institution",
   description:
-    "Zawaya is a specialized Saudi management consultancy helping family businesses transition into professionally governed institutions while preserving their values and legacy.",
+    "We guide family businesses through their transition to institutional management, while preserving the family's values and legacy.",
   email: "info@zawaya.com", // TODO: replace with real address
   phone: "+966 00 000 0000", // TODO: replace with real number
   phoneHref: "+966000000000",
-  location: "Riyadh, Kingdom of Saudi Arabia", // TODO: confirm city / full address
+  location: "Al Khobar, Kingdom of Saudi Arabia",
+  unifiedNationalNumber: "7054523985",
+  focus: "Family Business Governance · Next-Generation Leadership Preparation",
   social: [
     { label: "LinkedIn", href: "#" }, // TODO
     { label: "X", href: "#" }, // TODO
@@ -35,23 +37,25 @@ export const footerColumns = [
     links: [
       { label: "About Us", href: "/about" },
       { label: "Our Approach", href: "/about#approach" },
-      { label: "Leadership", href: "/about#leadership" },
+      { label: "Why Zawaya", href: "/about#why-zawaya" },
     ],
   },
   {
     title: "Services",
     links: [
       { label: "Family Business Governance", href: "/services/family-business-governance" },
-      { label: "Strategic Development", href: "/services/strategic-development" },
-      { label: "Restructuring & Organization", href: "/services/restructuring-organization" },
+      { label: "Next-Generation Training", href: "/services/next-generation-training" },
       { label: "HR Consulting", href: "/services/hr-consulting" },
-      { label: "Digital Transformation", href: "/services/digital-transformation" },
-      { label: "Operations Management", href: "/services/operations-management" },
+      { label: "Strategic Development", href: "/services/strategic-development" },
+      { label: "Change Management & Digital Transformation", href: "/services/digital-transformation" },
     ],
   },
   {
     title: "Programs",
-    links: [{ label: "Future Leadership", href: "/future-leadership" }],
+    links: [
+      { label: "Future Leadership", href: "/future-leadership" },
+      { label: "Engagement packages", href: "/services#engagement-models" },
+    ],
   },
   {
     title: "Resources",

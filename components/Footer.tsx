@@ -18,7 +18,7 @@ export default function Footer() {
             <p className="mt-4 text-white/65">{site.description}</p>
           </div>
           <ButtonLink href={consultationHref} arrow>
-            Book an Initial Consultation
+            Book a consultation
           </ButtonLink>
         </div>
 
@@ -43,7 +43,7 @@ export default function Footer() {
 
         <div className="flex flex-col gap-6 border-t border-white/10 pt-8 text-sm text-white/55 md:flex-row md:items-center md:justify-between">
           <p>
-            © {year} {site.legalName}. All rights reserved.
+            © {year} {site.name}. {site.legalName} · Unified National No. {site.unifiedNationalNumber}. {site.location}.
           </p>
           <div className="flex flex-wrap items-center gap-6">
             <Link href="/privacy-policy" className="transition-colors hover:text-white">

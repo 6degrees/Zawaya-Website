@@ -11,7 +11,7 @@ import { consultingServices, servicesBySlug } from "@/lib/services";
 export const metadata: Metadata = {
   title: "Services",
   description:
-    "Six management consulting disciplines for family businesses: governance, strategy, organization, HR, digital transformation and operations.",
+    "Governance and next-generation preparation, with HR, strategy, change management and digital transformation as supporting tools.",
 };
 
 const faqs = [
@@ -48,8 +48,8 @@ export default function ServicesPage() {
   return (
     <>
       <PageHero
-        title="Six disciplines. One path to institutional strength."
-        description="Every service is designed around the realities of family enterprise and growing Saudi businesses. Use one, or combine several into a single programme."
+        title="Integrated services, one destination"
+        description="Governance and next-generation preparation are the core of our expertise; our other services are the tools that make governance a lived reality within the business."
       />
 
       {/* Overview */}
@@ -98,9 +98,9 @@ export default function ServicesPage() {
       <Section tone="paper" id="engagement-models">
         <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
           <SectionHeading
-            eyebrow="Engagement models"
-            title="Work with us at the pace you need"
-            description={engagement.summary}
+            eyebrow="Engagement packages"
+            title="Flexible models for every stage of growth"
+            description={engagement.intro}
           />
           <Link href={`/services/${engagement.slug}`} className="inline-flex shrink-0 items-center gap-2 font-semibold text-brand hover:gap-3 transition-all">
             Compare engagement models <ArrowRight className="size-4" aria-hidden />
