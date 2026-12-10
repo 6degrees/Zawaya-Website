@@ -409,14 +409,6 @@ export default function HomePage() {
         <HowWeWorkFlow />
       </Section>
 
-      <Section tone="paper">
-        <SectionHeading
-          eyebrow="Start with a small step"
-          title="Experience the value before a full program"
-          description="Short workshops and pilot projects let you experience the value before committing to a full program."
-        />
-      </Section>
-
       <Section tone="white">
         <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
           <SectionHeading eyebrow="Insights" title="Thinking for the long term" description="Articles and reports on governance, strategy, leadership and operations." />
@@ -431,7 +423,10 @@ export default function HomePage() {
         </div>
       </Section>
 
-      <CtaBand />
+      <CtaBand
+        title="Experience the value before a full program"
+        description="Short workshops and pilot projects let you experience the value before committing to a full program."
+      />
     </>
   );
 }
