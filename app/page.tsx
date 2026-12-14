@@ -221,14 +221,15 @@ export default function HomePage() {
         </Link>
       </Section>
 
-      <Section tone="white">
+      <ChallengesCarousel>
         <SectionHeading
+          tone="navy"
+          align="center"
           eyebrow="Business challenges"
           title="The challenges family businesses face"
           description="More than 70% of family businesses do not survive beyond the second or third generation, due to a lack of governance and planning."
         />
-        <ChallengesCarousel />
-      </Section>
+      </ChallengesCarousel>
 
       <Section tone="paper" id="self-assessment">
         <SectionHeading
@@ -273,9 +274,10 @@ export default function HomePage() {
       <Section tone="navy" className="relative overflow-hidden">
         <div className="absolute inset-0 bg-grid opacity-50 [mask-image:linear-gradient(to_bottom,transparent,black_30%,black_70%,transparent)]" />
         <div className="relative">
-          <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
+          <div className="flex flex-col items-center gap-8 text-center">
             <SectionHeading
               tone="navy"
+              align="center"
               eyebrow="Our services"
               title="Integrated services, one destination"
               description="Governance and next-generation preparation are the core of our expertise; our other services are the tools that make governance a lived reality within the business."
@@ -284,9 +286,14 @@ export default function HomePage() {
               View all services
             </ButtonLink>
           </div>
-          <div className="mt-16 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-16 flex flex-wrap justify-center gap-6">
             {consultingServices.map((service) => (
-              <ServiceCard key={service.slug} service={service} dark />
+              <div
+                key={service.slug}
+                className="w-full md:w-[calc((100%-1.5rem)/2)] lg:w-[calc((100%-3rem)/3)] [&>a]:h-full"
+              >
+                <ServiceCard service={service} dark />
+              </div>
             ))}
           </div>
         </div>

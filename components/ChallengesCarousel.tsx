@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, useSyncExternalStore, type CSSProperties } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from "react";
 import Image from "next/image";
 import { Landmark, Scale, Sparkles, Users, type LucideIcon } from "lucide-react";
 import { asset } from "@/lib/asset";
@@ -43,7 +43,6 @@ const challenges: Challenge[] = [
 // Only the active slot and its two neighbours are shown; the rest are hidden.
 const SLOTS = challenges.length * 3;
 const STEP = 360 / SLOTS;
-const INTERVAL_MS = 5200;
 const EASE = "1100ms cubic-bezier(0.65, 0, 0.35, 1)";
 
 // Evenly spaced, thin tick marks in the brand gradient. Only the ticks passing the top of the
@@ -60,13 +59,13 @@ function buildTicks() {
     t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
   };
-  const navy = [9, 44, 69];
-  const teal = [1, 167, 177];
+  const from = [1, 167, 177];
+  const to = [170, 232, 236];
   const count = Math.round(360 / TICK_SPACING);
   return Array.from({ length: count }, (_, i) => {
     const angle = i * TICK_SPACING;
     const mix = 0.5 + 0.5 * Math.sin((angle * Math.PI) / 180);
-    const color = navy.map((c, k) => Math.round(c + (teal[k] - c) * mix)).join(",");
+    const color = from.map((c, k) => Math.round(c + (to[k] - c) * mix)).join(",");
     return { angle, color: `rgb(${color})`, unevenLength: 0.25 + random() ** 1.5 * 0.9 };
   });
 }
@@ -91,46 +90,96 @@ function useReducedMotion() {
 
 const mod = (value: number, size: number) => ((value % size) + size) % size;
 
-export default function ChallengesCarousel() {
+export default function ChallengesCarousel({ children }: { children?: ReactNode }) {
+  // The section is N viewports tall; its content is pinned while you scroll through it,
+  // and the scroll position picks which challenge is at the top of the ring.
+  const trackRef = useRef<HTMLElement | null>(null);
   const [tick, setTick] = useState(0);
-  const [paused, setPaused] = useState(false);
   const reduceMotion = useReducedMotion();
 
   useEffect(() => {
-    if (paused || reduceMotion) return;
-    const id = window.setInterval(() => setTick((value) => value + 1), INTERVAL_MS);
-    return () => window.clearInterval(id);
-  }, [paused, reduceMotion]);
+    const track = trackRef.current;
+    if (!track) return;
 
-  const active = mod(tick, challenges.length);
+    const update = () => {
+      const scrolled = -track.getBoundingClientRect().top / window.innerHeight;
+      const index = Math.min(challenges.length - 1, Math.max(0, Math.round(scrolled)));
+      setTick(index);
+    };
+    const frame = window.requestAnimationFrame(update);
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+
+    // Magnetic feel: while this section is on screen, the page gently snaps to each challenge.
+    const root = document.documentElement;
+    const observer = new IntersectionObserver(([entry]) => {
+      root.style.scrollSnapType = entry.isIntersecting ? "y proximity" : "";
+    });
+    observer.observe(track);
+
+    return () => {
+      window.cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+      observer.disconnect();
+      root.style.scrollSnapType = "";
+    };
+  }, []);
+
+  const active = tick;
   const move = (property: string) => (reduceMotion ? "none" : `${property} ${EASE}`);
 
-  // Shortest way round the ring to bring a slot to the top.
-  const goToSlot = (slot: number) => {
-    let delta = mod(slot - tick, SLOTS);
-    if (delta > SLOTS / 2) delta -= SLOTS;
-    setTick((value) => value + delta);
+  const scrollToChallenge = (index: number) => {
+    const track = trackRef.current;
+    if (!track) return;
+    const top = window.scrollY + track.getBoundingClientRect().top + index * window.innerHeight;
+    window.scrollTo({ top, behavior: reduceMotion ? "auto" : "smooth" });
   };
 
   return (
-    <div
-      className="relative mt-12 overflow-hidden [--card-h:13rem] [--card-w:10.5rem] [--ring:18rem] sm:[--card-h:16rem] sm:[--card-w:13.5rem] sm:[--ring:34rem] lg:[--card-h:19rem] lg:[--card-w:16.5rem] lg:[--ring:56rem]"
-      style={
-        {
-          "--apex": "calc(var(--card-h) + 2.25rem)",
-        } as CSSProperties
-      }
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
-      onFocus={() => setPaused(true)}
-      onBlur={() => setPaused(false)}
+    <section
+      ref={trackRef}
+      aria-label="Business challenges"
+      className="relative bg-navy-950 text-white"
+      style={{ height: `${challenges.length * 100}vh` }}
     >
+      {/* Snap points, one per challenge */}
+      {challenges.map((challenge, index) => (
+        <div
+          key={challenge.title}
+          aria-hidden
+          className="pointer-events-none absolute inset-x-0 h-screen snap-start"
+          style={{ top: `${index * 100}vh` }}
+        />
+      ))}
+
+      <div className="sticky top-0 flex h-screen overflow-hidden">
+        <div
+          className="relative flex h-full w-full flex-col [--card-h:min(11rem,19vh)] [--ring:21rem] sm:[--card-h:min(14rem,22vh)] sm:[--ring:40rem] lg:[--card-h:min(17rem,25vh)] lg:[--ring:70rem]"
+          style={
+            {
+              "--card-w": "calc(var(--card-h) * 0.86)",
+              "--apex": "calc(var(--card-h) + 2.25rem + clamp(2rem, 9vh, 6rem))",
+            } as CSSProperties
+          }
+        >
+        {/* Section heading on top, like the services section */}
+        <div
+          className="mx-auto w-full max-w-3xl shrink-0 px-6 text-center"
+          style={{ paddingTop: "clamp(4.5rem, 11vh, 7rem)" }}
+        >
+          {children}
+        </div>
+
+        {/* Carousel below: ring of cards, then the active challenge under its circle */}
+        <div className="relative min-h-0 flex-1">
       {/* Rotating ring: tick marks, and a card with its icon circle at every slot */}
       <div
-        className="pointer-events-none absolute inset-0 z-10 overflow-hidden"
+        className="pointer-events-none absolute inset-x-0 top-0 z-10"
         style={{
-          WebkitMaskImage: "linear-gradient(to bottom, #000 82%, transparent 100%)",
-          maskImage: "linear-gradient(to bottom, #000 82%, transparent 100%)",
+          bottom: "-30vh",
+          WebkitMaskImage: "linear-gradient(to bottom, #000 calc(100% - 62vh), transparent calc(100% - 34vh))",
+          maskImage: "linear-gradient(to bottom, #000 calc(100% - 62vh), transparent calc(100% - 34vh))",
         }}
       >
         <div
@@ -175,7 +224,8 @@ export default function ChallengesCarousel() {
             const Icon = challenge.icon;
             const offset = mod(slot - tick + SLOTS / 2, SLOTS) - SLOTS / 2;
             const isActive = offset === 0;
-            const isNear = Math.abs(offset) <= 1;
+            const target = tick + offset;
+            const isNear = Math.abs(offset) <= 1 && target >= 0 && target < challenges.length;
             const scale = isActive ? 1 : isNear ? 0.5 : 0.35;
 
             return (
@@ -187,7 +237,7 @@ export default function ChallengesCarousel() {
                 {/* Zero-size anchor on the ring; the card and circle scale around it and tilt with the ring. */}
                 <button
                   type="button"
-                  onClick={() => goToSlot(slot)}
+                  onClick={() => scrollToChallenge(target)}
                   disabled={!isNear}
                   tabIndex={isNear ? 0 : -1}
                   aria-hidden={!isNear}
@@ -226,8 +276,8 @@ export default function ChallengesCarousel() {
                     />
                   </span>
                   <span
-                    className={`absolute flex size-12 items-center justify-center overflow-hidden rounded-full bg-white ring-2 ${
-                      isActive ? "text-white ring-white" : "text-ink ring-ink/15"
+                    className={`absolute flex size-12 items-center justify-center overflow-hidden rounded-full bg-white ${
+                      isActive ? "text-white" : "text-ink"
                     }`}
                     style={{
                       left: "-1.5rem",
@@ -252,27 +302,47 @@ export default function ChallengesCarousel() {
         </div>
       </div>
 
-      {/* Heading and description of the active challenge, below its circle */}
+      {/* Active challenge just below its circle */}
       <div
-        className="relative z-0 mx-auto grid w-full max-w-[15rem] pb-8 sm:max-w-sm"
-        style={{ paddingTop: "calc(var(--apex) + 2.75rem)" }}
-        aria-live="polite"
+        className="relative z-0 mx-auto flex w-full max-w-3xl flex-col items-center px-6 text-center"
+        style={{ paddingTop: "calc(var(--apex) + 4.75rem)" }}
       >
-        {challenges.map((challenge, index) => (
-          <div
-            key={challenge.title}
-            aria-hidden={index !== active}
-            className={`col-start-1 row-start-1 text-center transition-opacity duration-700 ${
-              index === active ? "opacity-100" : "opacity-0"
-            }`}
-          >
-            <h3 className="text-xl font-semibold uppercase leading-tight tracking-tight sm:text-2xl">
-              {challenge.title}
-            </h3>
-            <p className="mt-3 leading-relaxed text-muted">{challenge.text}</p>
-          </div>
-        ))}
+        <div className="grid w-full max-w-xs" aria-live="polite">
+          {challenges.map((challenge, index) => (
+            <div
+              key={challenge.title}
+              aria-hidden={index !== active}
+              className={`col-start-1 row-start-1 transition-opacity duration-700 ${
+                index === active ? "opacity-100" : "opacity-0"
+              }`}
+            >
+              <h3 className="text-sm font-semibold uppercase leading-tight tracking-tight text-white sm:text-base">
+                {challenge.title}
+              </h3>
+              <p className="mt-1.5 text-sm leading-snug text-white/70">{challenge.text}</p>
+            </div>
+          ))}
+        </div>
       </div>
-    </div>
+        </div>
+        </div>
+
+        {/* Progress dots */}
+        <div className="absolute right-4 top-1/2 z-20 flex -translate-y-1/2 flex-col gap-3 sm:right-8">
+          {challenges.map((challenge, index) => (
+            <button
+              key={challenge.title}
+              type="button"
+              aria-label={challenge.title}
+              aria-current={index === active ? "true" : undefined}
+              onClick={() => scrollToChallenge(index)}
+              className={`size-2.5 rounded-full transition-colors duration-500 ${
+                index === active ? "bg-brand" : "bg-white/25 hover:bg-white/50"
+              }`}
+            />
+          ))}
+        </div>
+      </div>
+    </section>
   );
 }
