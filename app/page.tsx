@@ -9,6 +9,7 @@ import {
   Users,
   type LucideIcon,
 } from "lucide-react";
+import ChallengesCarousel from "@/components/ChallengesCarousel";
 import CtaBand from "@/components/CtaBand";
 import HowWeWorkFlow from "@/components/HowWeWorkFlow";
 import { ServiceCard, InsightCard } from "@/components/cards";
@@ -47,29 +48,6 @@ const stats = [
   },
 ];
 
-const challenges: { icon: LucideIcon; title: string; text: string }[] = [
-  {
-    icon: Users,
-    title: "Family disputes",
-    text: "Family disputes that affect the stability of the company.",
-  },
-  {
-    icon: Landmark,
-    title: "No decision rules",
-    text: "No governance or rules for decision-making.",
-  },
-  {
-    icon: Scale,
-    title: "Ownership mixed with management",
-    text: "Ownership mixed with management.",
-  },
-  {
-    icon: Sparkles,
-    title: "Failed handover",
-    text: "Failed leadership handover between generations.",
-  },
-];
-
 const familyQuotes = [
   {
     quote: "We argue about the business at every family gathering.",
@@ -86,25 +64,6 @@ const familyQuotes = [
   {
     quote: "We don't know who will lead after us.",
     behind: "No succession plan and no structured development of the next generation.",
-  },
-];
-
-const nextGen = [
-  {
-    title: "Enthusiastic, not yet ready",
-    text: "Structured development, mentoring and stretch roles before succession.",
-  },
-  {
-    title: "Ready leader",
-    text: "A formal succession path with clear stages and governance oversight.",
-  },
-  {
-    title: "Aware owner",
-    text: "Prepared to be a responsible owner or a member of the family council.",
-  },
-  {
-    title: "Hesitant talent",
-    text: "We explore their motivation and propose roles on the board, the family council or in specialized leadership.",
   },
 ];
 
@@ -268,21 +227,14 @@ export default function HomePage() {
           title="The challenges family businesses face"
           description="More than 70% of family businesses do not survive beyond the second or third generation, due to a lack of governance and planning."
         />
-        <div className="mt-16 grid gap-6 md:grid-cols-2">
-          {challenges.map((c) => (
-            <div key={c.title} className="rounded-3xl border border-ink/10 bg-white p-8 shadow-sm">
-              <c.icon className="size-7 text-brand" strokeWidth={1.5} aria-hidden />
-              <h3 className="mt-6 text-lg font-semibold uppercase tracking-tight">{c.title}</h3>
-              <p className="mt-3 leading-relaxed text-muted">{c.text}</p>
-            </div>
-          ))}
-        </div>
+        <ChallengesCarousel />
       </Section>
 
       <Section tone="paper" id="self-assessment">
         <SectionHeading
           eyebrow="Self-assessment"
           title="What families say, and what usually lies behind it"
+          description="The sentences below are the ones we hear most often. Each points to a governance gap that can be named, and then closed."
         />
         <div className="mt-16 flex items-stretch gap-5 overflow-x-auto pb-2">
           {familyQuotes.map((item, index) => (
@@ -314,22 +266,6 @@ export default function HomePage() {
                   <p className="pt-1 text-sm leading-relaxed text-white/85">{item.behind}</p>
                 </div>
               </article>
-          ))}
-        </div>
-      </Section>
-
-      <Section tone="white">
-        <SectionHeading
-          eyebrow="Next generation"
-          title="Where does each next-generation member stand?"
-          description="Not every family member has to manage — but every owner must be ready for responsible ownership."
-        />
-        <div className="mt-16 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-          {nextGen.map((item) => (
-            <div key={item.title} className="rounded-3xl border border-ink/10 p-8">
-              <h3 className="text-lg font-semibold uppercase tracking-tight">{item.title}</h3>
-              <p className="mt-3 leading-relaxed text-muted">{item.text}</p>
-            </div>
           ))}
         </div>
       </Section>
