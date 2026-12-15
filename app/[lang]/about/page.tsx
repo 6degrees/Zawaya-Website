@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Award, Handshake, Heart, Lightbulb, ShieldCheck, Target, Telescope, Users } from "lucide-react";
+import CredentialsStrip from "@/components/CredentialsStrip";
 import CtaBand from "@/components/CtaBand";
 import PageHero from "@/components/PageHero";
 import { Section, SectionHeading } from "@/components/ui";
@@ -127,6 +128,8 @@ export default async function AboutPage({ params }: { params: Promise<{ lang: st
           ))}
         </ol>
       </Section>
+
+      <CredentialsStrip copy={dict.extra.credentials} variant="section" />
 
       <Section tone="white">
         <SectionHeading eyebrow={about.whoWeServe.eyebrow} title={about.whoWeServe.title} />

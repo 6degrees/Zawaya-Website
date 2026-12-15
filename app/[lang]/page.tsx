@@ -11,6 +11,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import ChallengesCarousel, { type CarouselChallenge } from "@/components/ChallengesCarousel";
+import CredentialsStrip from "@/components/CredentialsStrip";
 import CtaBand from "@/components/CtaBand";
 import HowWeWorkFlow, { type HowWeWorkStep } from "@/components/HowWeWorkFlow";
 import { ServiceCard, InsightCard } from "@/components/cards";
@@ -115,7 +116,7 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
                   {home.hero.primaryCta}
                 </Link>
                 <Link
-                  href={`${localePath(lang, "/")}#self-assessment`}
+                  href={localePath(lang, "/self-assessment")}
                   className="inline-flex items-center justify-center rounded-full border border-white/25 px-7 py-3.5 text-sm font-semibold text-white transition-colors hover:border-white hover:bg-white hover:text-navy-900"
                 >
                   {home.hero.secondaryCta}
@@ -125,6 +126,8 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
           </div>
         </Container>
       </section>
+
+      <CredentialsStrip copy={dict.extra.credentials} />
 
       <Section tone="white">
         <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
@@ -221,6 +224,9 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
           title={home.selfAssessment.title}
           description={home.selfAssessment.description}
         />
+        <ButtonLink href={localePath(lang, "/self-assessment")} arrow className="mt-10">
+          {dict.extra.assessment.homeCta}
+        </ButtonLink>
         <div className="mt-16 flex items-stretch gap-5 overflow-x-auto pb-2">
           {dict.familyQuotes.map((item, index) => (
             <article

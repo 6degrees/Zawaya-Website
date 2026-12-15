@@ -36,13 +36,14 @@ export default function Footer() {
       title: f.programs,
       links: [
         { label: links.futureLeadership, href: localePath(locale, "/future-leadership") },
-        { label: links.engagementPackages, href: localePath(locale, "/services#engagement-models") },
+        { label: dict.extra.footer.packages, href: localePath(locale, "/packages") },
+        { label: dict.extra.footer.selfAssessment, href: localePath(locale, "/self-assessment") },
       ],
     },
     {
       title: f.resources,
       links: [
-        { label: links.insights, href: localePath(locale, "/insights") },
+        { label: dict.extra.footer.insightsHub, href: localePath(locale, "/insights") },
         { label: links.articles, href: localePath(locale, "/insights#articles") },
         { label: links.reports, href: localePath(locale, "/insights#reports") },
       ],
@@ -87,7 +88,7 @@ export default function Footer() {
               </h3>
               <ul className="mt-5 flex flex-col gap-3">
                 {column.links.map((link) => (
-                  <li key={link.label}>
+                  <li key={link.href}>
                     <Link href={link.href} className="text-sm leading-relaxed text-white/70 transition-colors hover:text-white">
                       {link.label}
                     </Link>
@@ -106,6 +107,12 @@ export default function Footer() {
           <div className="flex flex-wrap items-center gap-6">
             <Link href={localePath(locale, "/privacy-policy")} className="transition-colors hover:text-white">
               {dict.common.privacyPolicy}
+            </Link>
+            <Link href={localePath(locale, "/terms")} className="transition-colors hover:text-white">
+              {dict.extra.footer.terms}
+            </Link>
+            <Link href={localePath(locale, "/cookie-policy")} className="transition-colors hover:text-white">
+              {dict.extra.footer.cookies}
             </Link>
             {social.map((s) => (
               <a key={s.label} href={s.href} className="transition-colors hover:text-white" target="_blank" rel="noopener noreferrer">
