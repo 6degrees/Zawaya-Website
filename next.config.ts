@@ -6,6 +6,10 @@ const basePath = process.env.BASE_PATH?.replace(/\/$/, "") || "";
 const nextConfig: NextConfig = {
   output: "export",
   trailingSlash: true,
+  experimental: {
+    // Needed because the root layout lives under [lang]; serves app/global-not-found.tsx.
+    globalNotFound: true,
+  },
   images: {
     unoptimized: true,
   },

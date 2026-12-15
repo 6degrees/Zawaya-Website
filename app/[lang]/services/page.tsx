@@ -93,7 +93,7 @@ export default async function ServicesPage({ params }: { params: Promise<{ lang:
             description={engagement.intro}
           />
           <Link
-            href={localePath(lang, `/services/${engagement.slug}`)}
+            href={localePath(lang, "/packages")}
             className="inline-flex shrink-0 items-center gap-2 font-semibold text-brand hover:gap-3 transition-all"
           >
             {page.engagement.compare} <ArrowRight className="size-4" aria-hidden />

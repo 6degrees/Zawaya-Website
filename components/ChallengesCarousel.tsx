@@ -105,7 +105,7 @@ export default function ChallengesCarousel({
       observer.disconnect();
       root.style.scrollSnapType = "";
     };
-  }, []);
+  }, [challenges.length]);
 
   const active = tick;
   const move = (property: string) => (reduceMotion ? "none" : `${property} ${EASE}`);

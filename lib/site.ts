@@ -10,6 +10,8 @@ export const site = {
   email: "info@zawaya.com", // TODO: replace with real address
   phone: "+966 00 000 0000", // TODO: replace with real number
   phoneHref: "+966000000000",
+  // WhatsApp business number, digits only with country code (e.g. 9665XXXXXXXX). TODO: replace.
+  whatsapp: "966000000000",
   location: "Al Khobar, Kingdom of Saudi Arabia",
   unifiedNationalNumber: "7054523985",
   focus: "Family Business Governance · Next-Generation Leadership Preparation",
@@ -52,7 +54,7 @@ export const footerColumns = [
     title: "Programs",
     links: [
       { label: "Future Leadership", href: "/future-leadership" },
-      { label: "Engagement packages", href: "/services#engagement-models" },
+      { label: "Packages", href: "/packages" },
     ],
   },
   {

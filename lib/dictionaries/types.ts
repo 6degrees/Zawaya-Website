@@ -1,4 +1,5 @@
 import type { Block } from "@/lib/insights";
+import type { ExtraCopy } from "./extra-types";
 
 /** Slugs in `lib/services.ts`. Kept in sync so every service has copy. */
 export const serviceSlugs = [
@@ -503,4 +504,6 @@ export type Dictionary = {
   articlesBySlug: Record<ArticleSlug, ArticleCopy>;
   reports: ReportCopy[];
   categories: string[];
+  /** Pages and features added from the Required Scope document. */
+  extra: ExtraCopy;
 };

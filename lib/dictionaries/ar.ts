@@ -1,3 +1,4 @@
+import { extra } from "./extra-ar";
 import type { Dictionary } from "./types";
 
 export const dictionary = {
@@ -566,7 +567,7 @@ export const dictionary = {
     generations: {
       founder: "المؤسس / الجيل الأول",
       second: "الجيل الثاني",
-      third: "الجيل الثالث فما بعد",
+      third: "الجيل الثالث",
       other: "أخرى",
     },
     service: "الخدمة أو الباقة المهتم بها",
@@ -1136,4 +1137,5 @@ export const dictionary = {
     },
   ],
   categories: ["الحوكمة", "الاستراتيجية", "القيادة", "العمليات", "الرقمي"],
+  extra,
 } satisfies Dictionary;

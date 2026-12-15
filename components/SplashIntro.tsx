@@ -1,8 +1,20 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 
 type Phase = "boot" | "fill" | "hold" | "exit" | "done";
+
+const STORAGE_KEY = "zawaya-splash";
+
+const noopSubscribe = () => () => {};
+
+function hasSeenSplash() {
+  try {
+    return sessionStorage.getItem(STORAGE_KEY) === "1";
+  } catch {
+    return false;
+  }
+}
 
 /**
  * Minimal opening splash: white screen, small center chevron fills
@@ -10,18 +22,11 @@ type Phase = "boot" | "fill" | "hold" | "exit" | "done";
  */
 export default function SplashIntro() {
   const [phase, setPhase] = useState<Phase>("boot");
-  const [mounted, setMounted] = useState(false);
+  // Skipped on the server and during hydration; on the client, skipped once seen this session.
+  const skip = useSyncExternalStore(noopSubscribe, hasSeenSplash, () => true);
 
   useEffect(() => {
-    setMounted(true);
-    try {
-      if (sessionStorage.getItem("zawaya-splash") === "1") {
-        setPhase("done");
-        return;
-      }
-    } catch {
-      // ignore
-    }
+    if (skip) return;
 
     const root = document.documentElement;
     const prevOverflow = document.body.style.overflow;
@@ -38,7 +43,7 @@ export default function SplashIntro() {
       }, 1700),
       window.setTimeout(() => {
         try {
-          sessionStorage.setItem("zawaya-splash", "1");
+          sessionStorage.setItem(STORAGE_KEY, "1");
         } catch {
           // ignore
         }
@@ -53,9 +58,9 @@ export default function SplashIntro() {
       document.body.style.overflow = prevOverflow;
       root.classList.remove("splash-pending", "splash-leaving");
     };
-  }, []);
+  }, [skip]);
 
-  if (!mounted || phase === "done") return null;
+  if (skip || phase === "done") return null;
 
   const filling = phase === "fill" || phase === "hold" || phase === "exit";
   const exiting = phase === "exit";

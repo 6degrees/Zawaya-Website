@@ -94,6 +94,21 @@ export default async function FutureLeadershipPage({ params }: { params: Promise
         </div>
       </Section>
 
+      <Section tone="paper" id="readiness">
+        <SectionHeading eyebrow={dict.extra.readiness.eyebrow} title={dict.extra.readiness.title} />
+        <div className="mt-16 grid gap-6 md:grid-cols-2">
+          {dict.extra.readiness.items.map((item) => (
+            <div key={item.title} className="rounded-3xl bg-white p-8 shadow-sm sm:p-10">
+              <h3 className="text-2xl font-semibold uppercase leading-tight tracking-tight">{item.title}</h3>
+              <p className="mt-4 text-lg leading-relaxed text-muted">{item.text}</p>
+            </div>
+          ))}
+        </div>
+        <p className="mt-12 max-w-3xl border-s-4 border-brand ps-6 text-xl font-medium leading-snug">
+          {dict.extra.readiness.note}
+        </p>
+      </Section>
+
       <Section tone="white" id="tracks">
         <SectionHeading eyebrow={page.tracks.eyebrow} title={page.tracks.title} />
         <div className="mt-16 grid gap-6 md:grid-cols-2">
