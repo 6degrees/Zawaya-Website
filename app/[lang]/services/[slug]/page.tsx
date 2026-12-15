@@ -6,47 +6,68 @@ import CtaBand from "@/components/CtaBand";
 import PageHero from "@/components/PageHero";
 import { ServiceCard } from "@/components/cards";
 import { Section, SectionHeading } from "@/components/ui";
+import { mergeService } from "@/lib/localize";
+import { getPageDictionary } from "@/lib/page-lang";
+import { consultationHref, localePath, locales } from "@/lib/i18n";
 import { services, servicesBySlug } from "@/lib/services";
 
 export function generateStaticParams() {
-  return services.map((service) => ({ slug: service.slug }));
+  return locales.flatMap((lang) => services.map((service) => ({ lang, slug: service.slug })));
 }
 
-export async function generateMetadata({ params }: PageProps<"/services/[slug]">): Promise<Metadata> {
-  const { slug } = await params;
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ lang: string; slug: string }>;
+}): Promise<Metadata> {
+  const { lang, slug } = await params;
+  const { dict } = await getPageDictionary(Promise.resolve({ lang }));
   const service = servicesBySlug[slug];
   if (!service) return {};
-  return { title: service.title, description: service.summary };
+  const localized = mergeService(service, dict);
+  return { title: localized.title, description: localized.summary };
 }
 
-export default async function ServicePage({ params }: PageProps<"/services/[slug]">) {
-  const { slug } = await params;
-  const service = servicesBySlug[slug];
-  if (!service) notFound();
+export default async function ServicePage({
+  params,
+}: {
+  params: Promise<{ lang: string; slug: string }>;
+}) {
+  const { lang: rawLang, slug } = await params;
+  const { lang, dict } = await getPageDictionary(Promise.resolve({ lang: rawLang }));
+  const base = servicesBySlug[slug];
+  if (!base) notFound();
+
+  const service = mergeService(base, dict);
+  const detail = dict.servicesPage.detail;
 
   const related = service.related
     .map((relatedSlug) => servicesBySlug[relatedSlug])
-    .filter(Boolean);
+    .filter(Boolean)
+    .map((s) => mergeService(s, dict));
 
   return (
     <>
       <PageHero
         breadcrumbs={
-          <nav aria-label="Breadcrumb" className="flex items-center gap-2">
-            <Link href="/services" className="hover:text-white">Services</Link>
+          <nav aria-label={dict.common.breadcrumb} className="flex items-center gap-2">
+            <Link href={localePath(lang, "/services")} className="hover:text-white">
+              {dict.nav.services}
+            </Link>
             <ChevronRight className="size-4" aria-hidden />
             <span className="text-white/80">{service.title}</span>
           </nav>
         }
         title={service.title}
         description={service.intro}
+        ctaHref={consultationHref(lang)}
+        ctaLabel={dict.common.talkToUs}
       />
 
-      {/* Challenges */}
       <Section tone="white">
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-5">
-            <SectionHeading eyebrow="Challenges" title="Does this sound familiar?" />
+            <SectionHeading eyebrow={detail.challengesEyebrow} title={detail.challengesTitle} />
           </div>
           <ul className="grid gap-4 lg:col-span-7">
             {service.challenges.map((challenge) => (
@@ -59,9 +80,11 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
         </div>
       </Section>
 
-      {/* What we offer */}
       <Section tone="paper">
-        <SectionHeading eyebrow="What we offer" title={`How we support you with ${service.title.toLowerCase()}`} />
+        <SectionHeading
+          eyebrow={detail.offerEyebrow}
+          title={detail.offerTitle.replace("{title}", service.title)}
+        />
         <div className="mt-16 grid gap-6 md:grid-cols-2">
           {service.offer.map((item, i) => (
             <div key={item.title} className="rounded-3xl bg-white p-10 shadow-sm">
@@ -73,11 +96,10 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
         </div>
       </Section>
 
-      {/* Process */}
       <Section tone="navy" className="relative overflow-hidden">
         <div className="absolute inset-0 bg-grid opacity-40 [mask-image:linear-gradient(to_bottom,black,transparent)]" />
         <div className="relative">
-          <SectionHeading tone="navy" eyebrow="Process" title="How the work unfolds" />
+          <SectionHeading tone="navy" eyebrow={detail.processEyebrow} title={detail.processTitle} />
           <ol className="mt-16 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
             {service.process.map((step, i) => (
               <li key={step.title} className="rounded-3xl border border-white/10 bg-navy-800/50 p-8">
@@ -92,11 +114,10 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
         </div>
       </Section>
 
-      {/* Outcomes */}
       <Section tone="white">
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-5">
-            <SectionHeading eyebrow="Outcomes" title="What changes for you" />
+            <SectionHeading eyebrow={detail.outcomesEyebrow} title={detail.outcomesTitle} />
           </div>
           <ul className="grid gap-5 sm:grid-cols-2 lg:col-span-7">
             {service.outcomes.map((outcome) => (
@@ -109,21 +130,24 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
         </div>
       </Section>
 
-      {/* Related services */}
       {related.length > 0 && (
         <Section tone="paper">
-          <SectionHeading eyebrow="Related services" title="Works well alongside" />
+          <SectionHeading eyebrow={detail.relatedEyebrow} title={detail.relatedTitle} />
           <div className="mt-16 grid gap-6 md:grid-cols-3">
             {related.map((item) => (
-              <ServiceCard key={item.slug} service={item} />
+              <ServiceCard
+                key={item.slug}
+                service={item}
+                href={localePath(lang, `/services/${item.slug}`)}
+              />
             ))}
           </div>
         </Section>
       )}
 
       <CtaBand
-        title={`Ready to explore ${service.title.toLowerCase()}?`}
-        description="Book a confidential initial consultation. We will discuss your situation and suggest a clear next step."
+        title={detail.ctaTitle.replace("{title}", service.title)}
+        description={detail.ctaDescription}
       />
     </>
   );

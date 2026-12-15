@@ -2,27 +2,23 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { ArrowRight, ChevronDown, Menu, X } from "lucide-react";
+import LanguageSwitcher from "@/components/LanguageSwitcher";
 import Logo from "@/components/Logo";
 import Visual from "@/components/Visual";
+import { useLocale } from "@/components/LocaleProvider";
 import { BrandChevron } from "@/components/ui";
-import { consultationHref, mainNav } from "@/lib/site";
+import { consultationHref, localePath, stripLocale } from "@/lib/i18n";
 import { consultingServices } from "@/lib/services";
 
-const coreServices = consultingServices.map((s) => ({
-  label: s.title,
-  href: `/services/${s.slug}`,
-  icon: s.icon,
-}));
-
 export default function Header() {
+  const { locale, dict } = useLocale();
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
   const [megaOpen, setMegaOpen] = useState(false);
 
-  // Close menus on route change (reset state during render, not in an effect)
   const [prevPathname, setPrevPathname] = useState(pathname);
   if (pathname !== prevPathname) {
     setPrevPathname(pathname);
@@ -31,8 +27,34 @@ export default function Header() {
     setMegaOpen(false);
   }
 
-  const isActive = (href: string) =>
-    href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
+  const path = stripLocale(pathname ?? "/");
+
+  const mainNav = useMemo(
+    () => [
+      { label: dict.nav.home, href: localePath(locale, "/") },
+      { label: dict.nav.about, href: localePath(locale, "/about") },
+      { label: dict.nav.services, href: localePath(locale, "/services"), hasDropdown: true as const },
+      { label: dict.nav.futureLeadership, href: localePath(locale, "/future-leadership") },
+      { label: dict.nav.insights, href: localePath(locale, "/insights") },
+      { label: dict.nav.contact, href: localePath(locale, "/contact") },
+    ],
+    [dict.nav, locale],
+  );
+
+  const coreServices = useMemo(
+    () =>
+      consultingServices.map((s) => ({
+        label: dict.servicesBySlug[s.slug as keyof typeof dict.servicesBySlug].title,
+        href: localePath(locale, `/services/${s.slug}`),
+        icon: s.icon,
+      })),
+    [dict.servicesBySlug, locale],
+  );
+
+  const isActive = (href: string) => {
+    const target = stripLocale(href);
+    return target === "/" ? path === "/" : path === target || path.startsWith(`${target.replace(/\/$/, "")}/`);
+  };
 
   return (
     <header className="absolute inset-x-0 top-0 z-50 text-white">
@@ -40,8 +62,7 @@ export default function Header() {
         <div className="flex h-20 items-center justify-between gap-6">
           <Logo />
 
-          {/* Desktop navigation */}
-          <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">
+          <nav aria-label={dict.nav.main} className="hidden items-center gap-1 lg:flex">
             {mainNav.map((item) =>
               item.hasDropdown ? (
                 <div
@@ -82,18 +103,20 @@ export default function Header() {
           </nav>
 
           <div className="flex items-center gap-3">
+            <LanguageSwitcher />
+
             <Link
-              href="/contact"
+              href={localePath(locale, "/contact")}
               className="hidden text-xs font-semibold uppercase tracking-[0.14em] text-white/70 transition-colors hover:text-white sm:inline-flex"
             >
-              Contact
+              {dict.common.contact}
             </Link>
 
             <Link
-              href={consultationHref}
+              href={consultationHref(locale)}
               className="hidden items-center gap-2 rounded-full bg-brand px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-navy-900 xl:inline-flex"
             >
-              Talk to Us
+              {dict.common.talkToUs}
               <BrandChevron tone="white" className="h-3.5 w-3.5" />
             </Link>
 
@@ -102,7 +125,7 @@ export default function Header() {
               onClick={() => setOpen((v) => !v)}
               aria-expanded={open}
               aria-controls="mobile-menu"
-              aria-label={open ? "Close menu" : "Open menu"}
+              aria-label={open ? dict.nav.closeMenu : dict.nav.openMenu}
               className="inline-flex size-11 items-center justify-center rounded-full border border-white/15 lg:hidden"
             >
               {open ? <X className="size-5" aria-hidden /> : <Menu className="size-5" aria-hidden />}
@@ -110,7 +133,6 @@ export default function Header() {
           </div>
         </div>
 
-        {/* Services mega menu — full navbar width */}
         <div
           className={`absolute inset-x-6 top-20 z-50 hidden pt-3 transition duration-200 sm:inset-x-8 lg:inset-x-12 lg:block xl:inset-x-16 ${
             megaOpen ? "visible opacity-100" : "invisible pointer-events-none opacity-0"
@@ -122,7 +144,7 @@ export default function Header() {
             <div className="grid lg:grid-cols-[minmax(0,1fr)_22rem] xl:grid-cols-[minmax(0,1fr)_26rem]">
               <div className="flex flex-col justify-center px-10 py-12 xl:px-14">
                 <p className="text-left text-xs font-semibold uppercase tracking-[0.18em] text-muted">
-                  Core Services
+                  {dict.nav.coreServices}
                 </p>
                 <ul className="mt-8 grid max-w-xl grid-cols-1 gap-x-12 gap-y-1 text-left sm:grid-cols-2">
                   {coreServices.map((link) => (
@@ -142,16 +164,16 @@ export default function Header() {
                 <div className="relative h-full min-h-[20rem] overflow-hidden rounded-2xl">
                   <Visual
                     src="/brand/services-featured.jpg"
-                    label="Zawaya services"
+                    label={dict.nav.servicesFeatured}
                     rounded="rounded-2xl"
                     className="absolute inset-0 h-full w-full"
                   />
                   <div className="absolute inset-x-0 bottom-0 flex justify-center p-6">
                     <Link
-                      href="/services"
+                      href={localePath(locale, "/services")}
                       className="inline-flex items-center gap-2 rounded-full bg-navy-900 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-brand"
                     >
-                      View All Services
+                      {dict.nav.viewAllServices}
                       <ArrowRight className="size-4" aria-hidden />
                     </Link>
                   </div>
@@ -162,12 +184,11 @@ export default function Header() {
         </div>
       </div>
 
-      {/* Mobile navigation */}
       <div
         id="mobile-menu"
         className={`${open ? "block" : "hidden"} max-h-[calc(100vh-5rem)] overflow-y-auto bg-navy-950/95 backdrop-blur-md lg:hidden`}
       >
-        <nav aria-label="Mobile" className="mx-auto flex max-w-[110rem] flex-col px-6 py-6 sm:px-8">
+        <nav aria-label={dict.nav.mobile} className="mx-auto flex max-w-[110rem] flex-col px-6 py-6 sm:px-8">
           {mainNav.map((item) =>
             item.hasDropdown ? (
               <div key={item.href} className="border-b border-white/10">
@@ -179,7 +200,7 @@ export default function Header() {
                     type="button"
                     onClick={() => setServicesOpen((v) => !v)}
                     aria-expanded={servicesOpen}
-                    aria-label="Toggle services menu"
+                    aria-label={dict.nav.toggleServices}
                     className="p-4 text-white/70"
                   >
                     <ChevronDown className={`size-5 transition-transform ${servicesOpen ? "rotate-180" : ""}`} aria-hidden />
@@ -188,8 +209,8 @@ export default function Header() {
                 {servicesOpen && (
                   <ul className="mb-4 flex flex-col gap-1 pl-4">
                     <li>
-                      <Link href="/services" className="block rounded-lg py-2 text-sm font-semibold text-white">
-                        All Services
+                      <Link href={localePath(locale, "/services")} className="block rounded-lg py-2 text-sm font-semibold text-white">
+                        {dict.nav.allServices}
                       </Link>
                     </li>
                     {coreServices.map((link) => (
@@ -214,10 +235,10 @@ export default function Header() {
           )}
 
           <Link
-            href={consultationHref}
+            href={consultationHref(locale)}
             className="mt-6 inline-flex items-center justify-center gap-2 rounded-full bg-brand px-6 py-3.5 text-sm font-semibold text-white"
           >
-            Talk to Us
+            {dict.common.talkToUs}
             <BrandChevron tone="white" className="h-3.5 w-3.5" />
           </Link>
         </nav>

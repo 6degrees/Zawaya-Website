@@ -20,8 +20,6 @@ export const site = {
   ],
 };
 
-export const consultationHref = "/contact?request=consultation";
-
 export const mainNav = [
   { label: "Home", href: "/" },
   { label: "About Us", href: "/about" },

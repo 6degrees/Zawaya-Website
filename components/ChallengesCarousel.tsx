@@ -5,44 +5,14 @@ import Image from "next/image";
 import { Landmark, Scale, Sparkles, Users, type LucideIcon } from "lucide-react";
 import { asset } from "@/lib/asset";
 
-type Challenge = {
-  icon: LucideIcon;
+export type CarouselChallenge = {
   title: string;
   text: string;
   image: string;
 };
 
-const challenges: Challenge[] = [
-  {
-    icon: Users,
-    title: "Family disputes",
-    text: "Family disputes that affect the stability of the company.",
-    image: "/brand/tile-strategy.jpg",
-  },
-  {
-    icon: Landmark,
-    title: "No decision rules",
-    text: "No governance or rules for decision-making.",
-    image: "/brand/tile-governance.jpg",
-  },
-  {
-    icon: Scale,
-    title: "Ownership mixed with management",
-    text: "Ownership mixed with management.",
-    image: "/brand/future-leadership.jpg",
-  },
-  {
-    icon: Sparkles,
-    title: "Failed handover",
-    text: "Failed leadership handover between generations.",
-    image: "/brand/tile-heritage.jpg",
-  },
-];
+const challengeIcons: LucideIcon[] = [Users, Landmark, Scale, Sparkles];
 
-// The ring holds three times as many slots as challenges, so every step rotates it by one slot.
-// Only the active slot and its two neighbours are shown; the rest are hidden.
-const SLOTS = challenges.length * 3;
-const STEP = 360 / SLOTS;
 const EASE = "1100ms cubic-bezier(0.65, 0, 0.35, 1)";
 
 // Evenly spaced, thin tick marks in the brand gradient. Only the ticks passing the top of the
@@ -90,7 +60,18 @@ function useReducedMotion() {
 
 const mod = (value: number, size: number) => ((value % size) + size) % size;
 
-export default function ChallengesCarousel({ children }: { children?: ReactNode }) {
+export default function ChallengesCarousel({
+  challenges,
+  ariaLabel,
+  children,
+}: {
+  challenges: CarouselChallenge[];
+  ariaLabel: string;
+  children?: ReactNode;
+}) {
+  const SLOTS = challenges.length * 3;
+  const STEP = 360 / SLOTS;
+
   // The section is N viewports tall; its content is pinned while you scroll through it,
   // and the scroll position picks which challenge is at the top of the ring.
   const trackRef = useRef<HTMLElement | null>(null);
@@ -139,7 +120,7 @@ export default function ChallengesCarousel({ children }: { children?: ReactNode 
   return (
     <section
       ref={trackRef}
-      aria-label="Business challenges"
+      aria-label={ariaLabel}
       className="relative bg-navy-950 text-white"
       style={{ height: `${challenges.length * 100}vh` }}
     >
@@ -220,8 +201,9 @@ export default function ChallengesCarousel({ children }: { children?: ReactNode 
           </div>
 
           {Array.from({ length: SLOTS }, (_, slot) => {
-            const challenge = challenges[slot % challenges.length];
-            const Icon = challenge.icon;
+            const index = slot % challenges.length;
+            const challenge = challenges[index]!;
+            const Icon = challengeIcons[index % challengeIcons.length]!;
             const offset = mod(slot - tick + SLOTS / 2, SLOTS) - SLOTS / 2;
             const isActive = offset === 0;
             const target = tick + offset;

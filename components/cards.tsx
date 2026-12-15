@@ -6,14 +6,21 @@ import { asset } from "@/lib/asset";
 import type { Service } from "@/lib/services";
 import { formatDate, type Article } from "@/lib/insights";
 
-export function ServiceCard({ service, dark = false }: { service: Service; dark?: boolean }) {
+export function ServiceCard({
+  service,
+  dark = false,
+  href,
+}: {
+  service: Service;
+  dark?: boolean;
+  href: string;
+}) {
   const Icon = service.icon;
 
-  // Dark variant: tall tile with icon at top, title and arrow at the bottom.
   if (dark) {
     return (
       <Link
-        href={`/services/${service.slug}`}
+        href={href}
         className="group relative isolate flex min-h-[24rem] flex-col justify-between overflow-hidden rounded-3xl border border-white/10 p-8 text-white transition-colors duration-300 hover:border-white/30"
       >
         {service.image ? (
@@ -51,7 +58,7 @@ export function ServiceCard({ service, dark = false }: { service: Service; dark?
 
   return (
     <Link
-      href={`/services/${service.slug}`}
+      href={href}
       className="group flex h-full flex-col overflow-hidden rounded-3xl border border-ink/5 bg-white text-ink shadow-sm transition-colors duration-300 hover:border-brand/30"
     >
       {service.image && (
@@ -82,10 +89,20 @@ export function ServiceCard({ service, dark = false }: { service: Service; dark?
   );
 }
 
-export function InsightCard({ article }: { article: Article }) {
+export function InsightCard({
+  article,
+  href,
+  readLabel,
+  locale = "en",
+}: {
+  article: Article;
+  href: string;
+  readLabel: string;
+  locale?: "en" | "ar";
+}) {
   return (
     <Link
-      href={`/insights/${article.slug}`}
+      href={href}
       className="group flex h-full flex-col overflow-hidden rounded-3xl border border-ink/5 bg-white"
     >
       <div className="flex flex-1 flex-col p-8">
@@ -100,10 +117,10 @@ export function InsightCard({ article }: { article: Article }) {
         <p className="mt-4 flex-1 leading-relaxed text-muted">{article.excerpt}</p>
         <div className="mt-8 flex items-center justify-between border-t border-ink/10 pt-6 text-sm">
           <time dateTime={article.date} className="text-muted">
-            {formatDate(article.date)}
+            {formatDate(article.date, locale)}
           </time>
           <span className="inline-flex items-center gap-1 font-semibold text-ink">
-            Read <ArrowUpRight className="size-4" aria-hidden />
+            {readLabel} <ArrowUpRight className="size-4" aria-hidden />
           </span>
         </div>
       </div>

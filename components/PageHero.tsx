@@ -3,13 +3,12 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { BrandChevron, Container } from "@/components/ui";
 import { asset } from "@/lib/asset";
-import { consultationHref } from "@/lib/site";
 
 export default function PageHero({
   title,
   description,
-  ctaHref = consultationHref,
-  ctaLabel = "Talk to Us",
+  ctaHref,
+  ctaLabel,
   breadcrumbs,
 }: {
   title: string;
@@ -42,15 +41,17 @@ export default function PageHero({
             </p>
           </div>
 
-          <div className="lg:col-span-4 lg:flex lg:justify-end lg:pb-1">
-            <Link
-              href={ctaHref}
-              className="inline-flex items-center justify-center gap-2 rounded-full bg-brand px-7 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-navy-900"
-            >
-              {ctaLabel}
-              <BrandChevron tone="white" className="h-3.5 w-3.5" />
-            </Link>
-          </div>
+          {ctaHref && ctaLabel && (
+            <div className="lg:col-span-4 lg:flex lg:justify-end lg:pb-1">
+              <Link
+                href={ctaHref}
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-brand px-7 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-navy-900"
+              >
+                {ctaLabel}
+                <BrandChevron tone="white" className="h-3.5 w-3.5" />
+              </Link>
+            </div>
+          )}
         </div>
       </Container>
     </section>

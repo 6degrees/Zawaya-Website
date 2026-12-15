@@ -3,45 +3,19 @@
 import { useEffect, useRef, useState } from "react";
 import { SectionHeading } from "@/components/ui";
 
-const steps = [
-  {
-    id: "introduction",
-    title: "Introduction",
-    text: "Seminars, thought-leadership content, and referrals from chambers of commerce, lawyers and auditors.",
-    tone: "mist",
-  },
-  {
-    id: "interest",
-    title: "Interest",
-    text: "The family or founder asks: how do we develop our governance?",
-    tone: "navy",
-  },
-  {
-    id: "diagnostic",
-    title: "Diagnostic Session",
-    text: "A diagnostic session and a brief findings report.",
-    tone: "teal",
-  },
-  {
-    id: "consulting",
-    title: "Consulting Project",
-    text: "Designing and implementing governance, structure and strategy.",
-    tone: "ink",
-  },
-  {
-    id: "partner",
-    title: "Long-term Partner",
-    text: "Annual contracts and seats on advisory boards.",
-    tone: "gradient",
-  },
-] as const;
-
-const toneClass: Record<(typeof steps)[number]["tone"], string> = {
+const toneClass = {
   mist: "bg-white text-navy-900",
   navy: "bg-brand/20 text-white ring-1 ring-brand/40",
   ink: "bg-white/10 text-white ring-1 ring-white/20",
   teal: "bg-brand text-white",
   gradient: "bg-brand-gradient text-white",
+} as const;
+
+export type HowWeWorkStep = {
+  id: string;
+  title: string;
+  text: string;
+  tone: keyof typeof toneClass;
 };
 
 function Step({
@@ -52,7 +26,7 @@ function Step({
 }: {
   title: string;
   text: string;
-  tone: (typeof steps)[number]["tone"];
+  tone: HowWeWorkStep["tone"];
   visible: boolean;
 }) {
   return (
@@ -89,7 +63,15 @@ function Connector({ visible }: { visible: boolean }) {
   );
 }
 
-export default function HowWeWorkFlow() {
+export default function HowWeWorkFlow({
+  eyebrow,
+  title,
+  steps,
+}: {
+  eyebrow: string;
+  title: string;
+  steps: HowWeWorkStep[];
+}) {
   const trackRef = useRef<HTMLDivElement>(null);
   const collapsedRef = useRef(false);
   const [revealed, setRevealed] = useState(1);
@@ -161,7 +143,7 @@ export default function HowWeWorkFlow() {
       window.removeEventListener("scroll", update);
       window.removeEventListener("resize", update);
     };
-  }, [reduceMotion]);
+  }, [reduceMotion, steps.length]);
 
   const pinned = !reduceMotion && !collapsed;
   const shown = reduceMotion || collapsed ? steps.length : revealed;
@@ -176,11 +158,7 @@ export default function HowWeWorkFlow() {
             transition: "transform 180ms ease-out",
           }}
         >
-          <SectionHeading
-            tone="navy"
-            eyebrow="How we work"
-            title="From the first conversation to a long-term partnership"
-          />
+          <SectionHeading tone="navy" eyebrow={eyebrow} title={title} />
           <div className="relative mt-12 overflow-hidden rounded-[2rem] border border-white/10 bg-navy-900 px-4 py-12 sm:px-8 lg:px-10">
             <div
               aria-hidden

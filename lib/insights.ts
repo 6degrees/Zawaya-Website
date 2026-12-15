@@ -164,5 +164,9 @@ export const reports: Report[] = [
 
 export const getArticle = (slug: string) => articles.find((a) => a.slug === slug);
 
-export const formatDate = (iso: string) =>
-  new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+export const formatDate = (iso: string, locale: "en" | "ar" = "en") =>
+  new Date(iso).toLocaleDateString(locale === "ar" ? "ar-SA" : "en-GB", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+  });
